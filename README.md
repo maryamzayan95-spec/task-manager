@@ -6,7 +6,7 @@
 
 A small interactive task manager built with plain **HTML, CSS and vanilla JavaScript** (no frameworks or libraries).
 
-**Live link:** _paste your GitHub Pages link here_
+**Live link:** https://maryamzayan95-spec.github.io/task-manager/
 
 ## How to run
 
