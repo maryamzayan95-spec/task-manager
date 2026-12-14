@@ -1,0 +1,164 @@
+/* ===== Colours as variables (Feature 19) ===== */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #222222;
+  --line: #eeeeee;
+  --accent: #6c5ce7;
+}
+
+/* Dark theme: same names, different colours */
+body.dark {
+  --bg: #14141f;
+  --card: #1f1f2e;
+  --text: #f1f1f5;
+  --line: #33334a;
+}
+
+* { box-sizing: border-box; }
+
+/* ===== Layout (Feature 1) ===== */
+body {
+  margin: 0;
+  min-height: 100vh;          /* full height of the screen */
+  display: flex;
+  justify-content: center;    /* middle horizontally */
+  align-items: center;        /* middle vertically */
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px 16px;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 12px;
+}
+
+h1 { text-align: center; }
+p { margin: 2px 0; }
+
+/* ===== Inputs and buttons ===== */
+input, select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.4; }
+
+/* Feature 20: visible focus when using the Tab key */
+:focus-visible { outline: 3px solid var(--accent); }
+
+/* ===== Header (Features 17, 19) ===== */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== Quote (Feature 18) ===== */
+#quote {
+  font-style: italic;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+
+/* ===== Progress bar (Feature 16) ===== */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.progress {
+  flex: 1;
+  height: 10px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#bar {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ===== Form, tools, filters ===== */
+#task-form, .tools, .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#task-input, #search { flex: 1; }
+
+/* Feature 9: highlight the selected filter */
+.filter {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #ccc;
+}
+.filter.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* ===== Task list ===== */
+ul { list-style: none; padding: 0; }
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  border-left: 5px solid green;
+}
+
+.text { flex: 1; }
+.empty { justify-content: center; border-left: none; }
+
+/* Feature 11: a colour for each priority */
+li.priority-low    { border-left-color: green; }
+li.priority-medium { border-left-color: orange; }
+li.priority-high   { border-left-color: red; }
+
+/* Feature 4: line through done tasks */
+li.done .text { text-decoration: line-through; color: gray; }
+
+/* Feature 12: overdue tasks in red */
+li.overdue .text, li.overdue .date { color: red; }
+
+.delete { background: red; padding: 4px 10px; }
+
+/* ===== Bottom (Features 8, 10) ===== */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== Feature 20: phone layout ===== */
+@media (max-width: 600px) {
+  .app { padding: 14px; margin: 10px 8px; }
+  #task-form, .tools { flex-direction: column; }
+  button { padding: 14px; }
+}

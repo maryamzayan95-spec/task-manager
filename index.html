@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- Feature 17: greeting and clock | Feature 19: theme button -->
+    <header class="top">
+      <div>
+        <p id="greeting"></p>
+        <p id="clock"></p>
+      </div>
+      <button id="theme-btn" aria-label="Change theme">Theme</button>
+    </header>
+
+    <h1>My Tasks</h1>
+
+    <!-- Feature 18: quote -->
+    <p id="quote">Loading quote...</p>
+
+    <!-- Feature 16: progress bar -->
+    <div class="progress-row">
+      <div class="progress"><div id="bar"></div></div>
+      <span id="percent">0%</span>
+    </div>
+
+    <!-- Features 1, 2, 11, 12: form with text, priority and date -->
+    <form id="task-form">
+      <input type="text" id="task-input" placeholder="What do you need to do?" aria-label="New task">
+      <select id="priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input type="date" id="due-date" aria-label="Due date">
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Feature 13: search | Feature 14: sort -->
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search tasks..." aria-label="Search tasks">
+      <select id="sort" aria-label="Sort tasks">
+        <option value="none">Sort: my order</option>
+        <option value="date">Sort: date</option>
+        <option value="priority">Sort: priority</option>
+        <option value="name">Sort: name</option>
+      </select>
+    </div>
+
+    <!-- Feature 9: filter buttons -->
+    <div class="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">Active</button>
+      <button class="filter" data-filter="done">Completed</button>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <!-- Feature 8: counter | Feature 10: clear completed -->
+    <div class="bottom">
+      <span id="counter"></span>
+      <button id="clear-btn">Clear completed</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
