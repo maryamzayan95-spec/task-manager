@@ -2,7 +2,7 @@
 
 **Course:** Web Programming — 12th Project (Scenario C)
 **Student:** Mariam Abd Elrashed
-**Reg. Number:** ___241003885_________
+**Reg. Number:** 241003885
 
 A small interactive task manager built with plain **HTML, CSS and vanilla JavaScript** (no frameworks or libraries).
 
